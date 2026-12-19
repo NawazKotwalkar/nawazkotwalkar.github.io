@@ -26,10 +26,8 @@ import CookieConsentBanner from './components/CookieConsentBanner';
 import PrivacySecurityModal from './components/PrivacySecurityModal';
 import {
   ConsentStatus,
-  SessionTelemetry,
   applyConsentChoice,
   getConsentStatus,
-  getSavedTelemetry,
   injectCloudflareBeacon,
   resetConsent,
 } from './utils/securityTelemetry';
@@ -52,7 +50,6 @@ export default function App() {
   const [selectedSkillTab, setSelectedSkillTab] = useState<string>('All');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [consent, setConsent] = useState<ConsentStatus>(() => getConsentStatus());
-  const [telemetry, setTelemetry] = useState<SessionTelemetry | null>(() => getSavedTelemetry());
   const [privacyOpen, setPrivacyOpen] = useState(false);
 
   // Use native hardware scrolling on touch devices; Lenis smooth wheel on desktop
@@ -568,14 +565,12 @@ export default function App() {
       <CookieConsentBanner
         visible={consent === null}
         onAccept={() => {
-          const data = applyConsentChoice('accepted');
+          applyConsentChoice('accepted');
           setConsent('accepted');
-          setTelemetry(data);
         }}
         onEssentialOnly={() => {
           applyConsentChoice('essential');
           setConsent('essential');
-          setTelemetry(null);
         }}
         onOpenPrivacy={() => setPrivacyOpen(true)}
       />
@@ -583,11 +578,9 @@ export default function App() {
         open={privacyOpen}
         onClose={() => setPrivacyOpen(false)}
         consent={consent}
-        telemetry={telemetry}
         onResetConsent={() => {
           resetConsent();
           setConsent(null);
-          setTelemetry(null);
           setPrivacyOpen(false);
         }}
       />
