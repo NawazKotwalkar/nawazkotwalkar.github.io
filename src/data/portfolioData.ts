@@ -48,19 +48,19 @@ export const PROFILE = {
     'Data Science graduate with hands-on experience in SQL, Python, Power BI, and predictive modeling. Built a live KPI dashboard for a UK healthcare insurance claims workflow, analyzed processing bottlenecks, and supported claims automation. Deployed end-to-end systems across healthcare, insurance, and data quality.',
   heroMetrics: [
     {
-      value: '96% ↓',
-      label: 'Claims Cost Reduction',
-      detail: '£0.10 vs £2.50/claim • £96K+ Yr-1 Savings',
+      value: 'Predictive ML',
+      label: 'Modeling & Forecasting',
+      detail: 'XGBoost • Scikit-learn • Drift Monitoring',
     },
     {
-      value: '<50ms',
-      label: 'XGBoost Inference',
-      detail: '50+ Canadian Hospitals • Dockerized FastAPI',
+      value: 'BI & Analytics',
+      label: 'Dashboards & Data Quality',
+      detail: 'SQL • PostgreSQL • Power BI & DAX',
     },
     {
-      value: '£2.8M+',
-      label: 'Risk Flagged / Scan',
-      detail: 'DataSentry 0–100 Severity Audit Engine',
+      value: 'GenAI & RAG',
+      label: 'Grounded AI Systems',
+      detail: 'Gemini API • ChromaDB • Source Citations',
     },
   ],
 };
@@ -99,8 +99,8 @@ export const PROJECTS: Project[] = [
     title: 'DataSentry',
     subtitle: 'Data Quality Auditing Platform',
     category: 'Data Engineering & Anomaly Detection',
-    impactMetric: '£2.8M+',
-    impactLabel: 'Estimated Risk Flagged on Single Scan',
+    impactMetric: '0–100',
+    impactLabel: 'Configurable Severity-Weighted Health Score',
     summary:
       'A full-stack data quality auditing engine that profiles datasets, detects nulls, duplicates, malformed formats, statistical outliers (IQR/Z-score), and multivariate anomalies (Isolation Forest), rolling every issue into a configurable 0–100 severity-weighted health score.',
     highlights: [
