@@ -1,5 +1,5 @@
 import { useRef, useMemo } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
 interface SceneProps {
@@ -14,6 +14,8 @@ function RoyalSculpture({ scrollProgress }: SceneProps) {
   const ring3Ref = useRef<THREE.Mesh>(null);
   // Track our own clamped elapsed time so tab/window switches never cause a jump
   const elapsedRef = useRef(0);
+  const { viewport } = useThree();
+  const isMobile = viewport.width < 4.5;
 
   useFrame((state, delta) => {
     const dt = document.hidden ? 0 : Math.min(delta, 0.033);
@@ -25,11 +27,16 @@ function RoyalSculpture({ scrollProgress }: SceneProps) {
 
     if (groupRef.current) {
       const floatY = Math.sin(t * 1.1) * 0.12;
-      const targetX = 1.85 - scroll * 2.4 + mx * 0.25;
-      const targetY = 0.15 + floatY - scroll * 0.5 + my * 0.2;
+      const baseX = isMobile ? 0 : 1.85;
+      const baseY = isMobile ? 0.85 : 0.15;
+      const targetScale = isMobile ? 0.68 : 1.08;
+
+      const targetX = baseX - (isMobile ? 0 : scroll * 2.4) + mx * (isMobile ? 0.1 : 0.25);
+      const targetY = baseY + floatY - scroll * 0.5 + my * (isMobile ? 0.1 : 0.2);
 
       groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, targetX, dt * 2.2);
       groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, targetY, dt * 2.2);
+      groupRef.current.scale.setScalar(THREE.MathUtils.lerp(groupRef.current.scale.x, targetScale, dt * 3));
 
       groupRef.current.rotation.y = THREE.MathUtils.lerp(
         groupRef.current.rotation.y,

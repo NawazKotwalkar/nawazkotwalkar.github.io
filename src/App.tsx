@@ -136,15 +136,15 @@ export default function App() {
       <Navbar onOpenPalette={() => setPaletteOpen(true)} scrollPct={scrollPct} />
 
       {/* Main Scrollable Content */}
-      <main className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 pt-28 pb-20 space-y-28 sm:space-y-36">
+      <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 pt-24 sm:pt-28 pb-16 sm:pb-20 space-y-20 sm:space-y-32">
         {/* ================= 1. HERO SECTION ================= */}
-        <section id="overview" className="min-h-[82vh] flex flex-col justify-center pt-6">
-          <div className="max-w-3xl space-y-7">
+        <section id="overview" className="min-h-[76vh] sm:min-h-[82vh] flex flex-col justify-center pt-4 sm:pt-6">
+          <div className="max-w-3xl space-y-5 sm:space-y-7">
             <motion.div
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full royal-glass text-xs font-mono uppercase tracking-widest text-copper"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full royal-glass text-[11px] sm:text-xs font-mono uppercase tracking-widest text-copper"
             >
               <MapPin className="w-3.5 h-3.5" />
               <span>{PROFILE.location}</span>
@@ -155,7 +155,7 @@ export default function App() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.08 }}
             >
-              <h1 className="font-signature text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight leading-[1.08] text-mahogany drop-shadow-[0_2px_12px_rgba(30,21,16,0.08)]">
+              <h1 className="font-signature text-[2rem] sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight leading-[1.1] text-mahogany drop-shadow-[0_2px_12px_rgba(30,21,16,0.08)]">
                 {PROFILE.firstName}{' '}
                 <span className="text-copper">{PROFILE.lastName}</span>
               </h1>
@@ -502,15 +502,15 @@ export default function App() {
             <div className="flex flex-col sm:flex-row lg:flex-col gap-3 shrink-0">
               <button
                 onClick={handleCopyEmail}
-                className="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl bg-champagne text-mahogany font-semibold text-sm hover:bg-ivory transition-colors"
+                className="inline-flex items-center justify-center gap-2 px-4 sm:px-5 py-3 rounded-xl bg-champagne text-mahogany font-semibold text-xs sm:text-sm hover:bg-ivory transition-colors max-w-full"
               >
                 {copiedEmail ? (
                   <>
-                    <Check className="w-4 h-4" /> Email Copied!
+                    <Check className="w-4 h-4 shrink-0" /> Email Copied!
                   </>
                 ) : (
                   <>
-                    <Mail className="w-4 h-4" /> {PROFILE.email} <Copy className="w-3.5 h-3.5 opacity-60" />
+                    <Mail className="w-4 h-4 shrink-0" /> <span className="truncate">{PROFILE.email}</span> <Copy className="w-3.5 h-3.5 opacity-60 shrink-0" />
                   </>
                 )}
               </button>

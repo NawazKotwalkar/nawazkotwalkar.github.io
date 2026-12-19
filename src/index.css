@@ -16,7 +16,6 @@
       radial-gradient(at 15% 12%, rgba(184, 134, 77, 0.12) 0px, transparent 48%),
       radial-gradient(at 88% 28%, rgba(158, 91, 59, 0.10) 0px, transparent 45%),
       radial-gradient(at 50% 85%, rgba(214, 185, 140, 0.16) 0px, transparent 52%);
-    background-attachment: fixed;
     overflow-x: hidden;
   }
 }
