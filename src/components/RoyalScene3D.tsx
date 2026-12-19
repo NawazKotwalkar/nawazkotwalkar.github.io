@@ -1,6 +1,5 @@
 import { useRef, useMemo } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
-import { Float } from '@react-three/drei';
 import * as THREE from 'three';
 
 interface SceneProps {
@@ -13,18 +12,22 @@ function RoyalSculpture({ scrollProgress }: SceneProps) {
   const ring1Ref = useRef<THREE.Mesh>(null);
   const ring2Ref = useRef<THREE.Mesh>(null);
   const ring3Ref = useRef<THREE.Mesh>(null);
+  // Track our own clamped elapsed time so tab/window switches never cause a jump
+  const elapsedRef = useRef(0);
 
   useFrame((state, delta) => {
-    // Clamp delta so switching browser tabs never causes a massive rotation jump
-    const dt = Math.min(delta, 0.05);
-    const t = state.clock.elapsedTime;
+    const dt = document.hidden ? 0 : Math.min(delta, 0.033);
+    elapsedRef.current += dt;
+    const t = elapsedRef.current;
+
     const scroll = scrollProgress.current;
     const { x: mx, y: my } = state.pointer;
 
     if (groupRef.current) {
-      // Gently drift position & rotation based on scroll depth and mouse
+      const floatY = Math.sin(t * 1.1) * 0.12;
       const targetX = 1.85 - scroll * 2.4 + mx * 0.25;
-      const targetY = 0.15 - scroll * 0.5 + my * 0.2;
+      const targetY = 0.15 + floatY - scroll * 0.5 + my * 0.2;
+
       groupRef.current.position.x = THREE.MathUtils.lerp(groupRef.current.position.x, targetX, dt * 2.2);
       groupRef.current.position.y = THREE.MathUtils.lerp(groupRef.current.position.y, targetY, dt * 2.2);
 
@@ -50,67 +53,65 @@ function RoyalSculpture({ scrollProgress }: SceneProps) {
   });
 
   return (
-    <Float speed={1.6} rotationIntensity={0.25} floatIntensity={0.45}>
-      <group ref={groupRef} position={[1.85, 0.15, 0]} scale={1.08}>
-        {/* Frosted Champagne Glass Polyhedron */}
-        <mesh ref={coreRef}>
-          <icosahedronGeometry args={[1.18, 1]} />
-          <meshPhysicalMaterial
-            color="#f7efe2"
-            roughness={0.14}
-            metalness={0.08}
-            transmission={0.78}
-            thickness={1.4}
-            ior={1.45}
-            clearcoat={1}
-            clearcoatRoughness={0.1}
-            transparent
-            opacity={0.92}
-          />
-        </mesh>
+    <group ref={groupRef} position={[1.85, 0.15, 0]} scale={1.08}>
+      {/* Frosted Champagne Glass Polyhedron */}
+      <mesh ref={coreRef}>
+        <icosahedronGeometry args={[1.18, 1]} />
+        <meshPhysicalMaterial
+          color="#f7efe2"
+          roughness={0.14}
+          metalness={0.08}
+          transmission={0.78}
+          thickness={1.4}
+          ior={1.45}
+          clearcoat={1}
+          clearcoatRoughness={0.1}
+          transparent
+          opacity={0.92}
+        />
+      </mesh>
 
-        {/* Outer Brushed Copper Wireframe Cage */}
-        <mesh scale={1.24}>
-          <icosahedronGeometry args={[1.18, 1]} />
-          <meshStandardMaterial
-            color="#9e5b3b"
-            wireframe
-            roughness={0.35}
-            metalness={0.85}
-            transparent
-            opacity={0.42}
-          />
-        </mesh>
+      {/* Outer Brushed Copper Wireframe Cage */}
+      <mesh scale={1.24}>
+        <icosahedronGeometry args={[1.18, 1]} />
+        <meshStandardMaterial
+          color="#9e5b3b"
+          wireframe
+          roughness={0.35}
+          metalness={0.85}
+          transparent
+          opacity={0.42}
+        />
+      </mesh>
 
-        {/* Inner Warm Bronze Core */}
-        <mesh scale={0.54}>
-          <octahedronGeometry args={[1, 0]} />
-          <meshStandardMaterial
-            color="#b8864d"
-            roughness={0.22}
-            metalness={0.92}
-            emissive="#8a4f2d"
-            emissiveIntensity={0.25}
-          />
-        </mesh>
+      {/* Inner Warm Bronze Core */}
+      <mesh scale={0.54}>
+        <octahedronGeometry args={[1, 0]} />
+        <meshStandardMaterial
+          color="#b8864d"
+          roughness={0.22}
+          metalness={0.92}
+          emissive="#8a4f2d"
+          emissiveIntensity={0.25}
+        />
+      </mesh>
 
-        {/* Orbital Bronze Rings */}
-        <mesh ref={ring1Ref} rotation={[Math.PI / 3, 0.3, 0]}>
-          <torusGeometry args={[1.85, 0.016, 16, 120]} />
-          <meshStandardMaterial color="#9e5b3b" metalness={0.88} roughness={0.25} />
-        </mesh>
+      {/* Orbital Bronze Rings */}
+      <mesh ref={ring1Ref} rotation={[Math.PI / 3, 0.3, 0]}>
+        <torusGeometry args={[1.85, 0.016, 16, 120]} />
+        <meshStandardMaterial color="#9e5b3b" metalness={0.88} roughness={0.25} />
+      </mesh>
 
-        <mesh ref={ring2Ref} rotation={[-Math.PI / 4, 0.8, 0.4]}>
-          <torusGeometry args={[2.15, 0.012, 16, 120]} />
-          <meshStandardMaterial color="#b8864d" metalness={0.85} roughness={0.3} />
-        </mesh>
+      <mesh ref={ring2Ref} rotation={[-Math.PI / 4, 0.8, 0.4]}>
+        <torusGeometry args={[2.15, 0.012, 16, 120]} />
+        <meshStandardMaterial color="#b8864d" metalness={0.85} roughness={0.3} />
+      </mesh>
 
-        <mesh ref={ring3Ref} rotation={[Math.PI / 2.2, -0.5, 0]}>
-          <torusGeometry args={[2.45, 0.008, 16, 120]} />
-          <meshStandardMaterial color="#6e442c" metalness={0.75} roughness={0.35} transparent opacity={0.55} />
-        </mesh>
-      </group>
-    </Float>
+      <mesh ref={ring3Ref} rotation={[Math.PI / 2.2, -0.5, 0]}>
+        <torusGeometry args={[2.45, 0.008, 16, 120]} />
+        <meshStandardMaterial color="#6e442c" metalness={0.75} roughness={0.35} transparent opacity={0.55} />
+      </mesh>
+    </group>
   );
 }
 
@@ -140,7 +141,7 @@ function WarmDustParticles({ scrollProgress }: SceneProps) {
 
   useFrame((state, delta) => {
     if (!pointsRef.current) return;
-    const dt = Math.min(delta, 0.05);
+    const dt = document.hidden ? 0 : Math.min(delta, 0.033);
     pointsRef.current.rotation.y += dt * 0.03;
     pointsRef.current.rotation.x = THREE.MathUtils.lerp(
       pointsRef.current.rotation.x,

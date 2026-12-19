@@ -127,12 +127,14 @@ export function resetConsent(): void {
 }
 
 export function injectCloudflareBeacon(): void {
-  const token = import.meta.env.VITE_CF_ANALYTICS_TOKEN as string | undefined;
+  const token =
+    (import.meta.env.VITE_CF_ANALYTICS_TOKEN as string | undefined) ||
+    'cc8f9300fc5e49ed9c6c183c63f69528';
   if (!token || document.getElementById('cf-web-analytics')) return;
 
   const script = document.createElement('script');
   script.id = 'cf-web-analytics';
-  script.defer = true;
+  script.type = 'module';
   script.src = 'https://static.cloudflareinsights.com/beacon.min.js';
   script.setAttribute('data-cf-beacon', JSON.stringify({ token }));
   document.head.appendChild(script);

@@ -128,7 +128,7 @@ export default function App() {
       : SKILL_GROUPS.filter((g) => g.category === selectedSkillTab);
 
   return (
-    <div className="relative min-h-screen royal-grid-bg text-mahogany">
+    <div className="relative min-h-screen text-mahogany">
       {/* Live 3D Frosted Glass & Brushed Copper WebGL Scene */}
       <RoyalScene3D scrollProgress={scrollProgress} />
 
@@ -467,13 +467,19 @@ export default function App() {
               </div>
               <div className="grid sm:grid-cols-2 gap-3">
                 {CERTIFICATIONS.map((cert) => (
-                  <div
-                    key={cert}
-                    className="p-3.5 rounded-xl bg-ivory/75 border border-copper/20 text-xs sm:text-sm font-medium text-mahogany flex items-center gap-2.5"
+                  <a
+                    key={cert.title}
+                    href={cert.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group p-3.5 rounded-xl bg-ivory/75 border border-copper/20 hover:border-copper/60 hover:bg-ivory text-xs sm:text-sm font-medium text-mahogany flex items-center justify-between gap-2.5 transition-all"
                   >
-                    <span className="w-2 h-2 rounded-full bg-copper shrink-0" />
-                    <span>{cert}</span>
-                  </div>
+                    <div className="flex items-center gap-2.5">
+                      <span className="w-2 h-2 rounded-full bg-copper shrink-0" />
+                      <span className="group-hover:text-copper transition-colors">{cert.title}</span>
+                    </div>
+                    <ExternalLink className="w-3.5 h-3.5 text-walnut group-hover:text-copper shrink-0" />
+                  </a>
                 ))}
               </div>
             </TiltGlassCard>

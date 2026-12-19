@@ -251,9 +251,26 @@ export const EDUCATION = {
   cgpi: '7.67',
 };
 
-export const CERTIFICATIONS = [
-  'Deloitte Australia Data Analytics Job Simulation',
-  'Python Certification',
-  'Data Science Internship Certificate',
-  'Advanced Diploma in Multilingual Programming',
+export interface CertificationItem {
+  title: string;
+  url: string;
+}
+
+export const CERTIFICATIONS: CertificationItem[] = [
+  {
+    title: 'Deloitte Australia Data Analytics Job Simulation',
+    url: 'https://drive.google.com/file/d/1SQxepn-MsAWliOnanNAtP9eUAgiTM57I/view?usp=sharing',
+  },
+  {
+    title: 'Python Certification',
+    url: 'https://drive.google.com/file/d/1Xm1iaRsvS5VTre2kNjPQGFFm8rG1KL__/view?usp=sharing',
+  },
+  {
+    title: 'Data Science Internship Certificate',
+    url: 'https://drive.google.com/file/d/19M2oDw1La95ASSBKwGMYmwngqGv9D8Cm/view?usp=sharing',
+  },
+  {
+    title: 'Advanced Diploma in Multilingual Programming',
+    url: 'https://drive.google.com/file/d/1dyYTTPOWS1lpNMIwcG1tAGivPafvHRzq/view?usp=sharing',
+  },
 ];
