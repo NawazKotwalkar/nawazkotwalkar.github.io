@@ -3,7 +3,7 @@ import { Command, Menu, X } from 'lucide-react';
 
 interface NavbarProps {
   onOpenPalette: () => void;
-  scrollPct: number;
+  progressRef: React.RefObject<HTMLDivElement>;
 }
 
 const NAV_LINKS = [
@@ -14,16 +14,17 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ];
 
-export default function Navbar({ onOpenPalette, scrollPct }: NavbarProps) {
+export default function Navbar({ onOpenPalette, progressRef }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
     <header className="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-6xl">
       <div className="royal-glass-strong rounded-2xl px-4 sm:px-5 py-2.5 sm:py-3 flex items-center justify-between relative overflow-hidden">
-        {/* Top subtle scroll progress hairline */}
+        {/* Top subtle scroll progress hairline (updated via ref without React re-renders) */}
         <div
-          className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-copper via-bronze to-mahogany transition-all duration-150"
-          style={{ width: `${Math.min(100, Math.max(0, scrollPct * 100))}%` }}
+          ref={progressRef}
+          className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-copper via-bronze to-mahogany"
+          style={{ width: '0%' }}
         />
 
         <a href="#overview" className="flex items-center gap-2.5 group" onClick={() => setMobileOpen(false)}>

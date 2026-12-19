@@ -61,21 +61,31 @@ function RoyalSculpture({ scrollProgress }: SceneProps) {
 
   return (
     <group ref={groupRef} position={[1.85, 0.15, 0]} scale={1.08}>
-      {/* Frosted Champagne Glass Polyhedron */}
+      {/* Frosted Champagne Glass Polyhedron (skip heavy transmission pass on mobile GPUs) */}
       <mesh ref={coreRef}>
         <icosahedronGeometry args={[1.18, 1]} />
-        <meshPhysicalMaterial
-          color="#f7efe2"
-          roughness={0.14}
-          metalness={0.08}
-          transmission={0.78}
-          thickness={1.4}
-          ior={1.45}
-          clearcoat={1}
-          clearcoatRoughness={0.1}
-          transparent
-          opacity={0.92}
-        />
+        {isMobile ? (
+          <meshStandardMaterial
+            color="#f3e7d4"
+            roughness={0.2}
+            metalness={0.22}
+            transparent
+            opacity={0.72}
+          />
+        ) : (
+          <meshPhysicalMaterial
+            color="#f7efe2"
+            roughness={0.14}
+            metalness={0.08}
+            transmission={0.78}
+            thickness={1.4}
+            ior={1.45}
+            clearcoat={1}
+            clearcoatRoughness={0.1}
+            transparent
+            opacity={0.92}
+          />
+        )}
       </mesh>
 
       {/* Outer Brushed Copper Wireframe Cage */}
@@ -122,11 +132,10 @@ function RoyalSculpture({ scrollProgress }: SceneProps) {
   );
 }
 
-function WarmDustParticles({ scrollProgress }: SceneProps) {
+function WarmDustParticles({ scrollProgress, count }: SceneProps & { count: number }) {
   const pointsRef = useRef<THREE.Points>(null);
 
   const { positions, colors } = useMemo(() => {
-    const count = 420;
     const pos = new Float32Array(count * 3);
     const col = new Float32Array(count * 3);
     const c1 = new THREE.Color('#9e5b3b');
@@ -169,12 +178,15 @@ function WarmDustParticles({ scrollProgress }: SceneProps) {
 }
 
 export default function RoyalScene3D({ scrollProgress }: SceneProps) {
+  const isTouchDevice =
+    typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches;
+
   return (
     <div className="fixed inset-0 z-0 pointer-events-none">
       <Canvas
-        dpr={[1, 2]}
+        dpr={isTouchDevice ? [1, 1.25] : [1, 2]}
         camera={{ position: [0, 0, 6.2], fov: 42 }}
-        gl={{ antialias: true, alpha: true }}
+        gl={{ antialias: !isTouchDevice, alpha: true, powerPreference: 'high-performance' }}
       >
         <ambientLight intensity={1.15} color="#fff7ec" />
         <hemisphereLight args={['#fff6ea', '#9e5b3b', 0.85]} />
@@ -183,7 +195,7 @@ export default function RoyalScene3D({ scrollProgress }: SceneProps) {
         <pointLight position={[2, 2, 3]} intensity={1.2} color="#e6c496" />
 
         <RoyalSculpture scrollProgress={scrollProgress} />
-        <WarmDustParticles scrollProgress={scrollProgress} />
+        <WarmDustParticles scrollProgress={scrollProgress} count={isTouchDevice ? 140 : 420} />
       </Canvas>
     </div>
   );

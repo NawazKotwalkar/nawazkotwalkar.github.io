@@ -45,8 +45,8 @@ import {
 
 export default function App() {
   const scrollProgress = useRef(0);
+  const progressBarRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
-  const [scrollPct, setScrollPct] = useState(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [activeProject, setActiveProject] = useState<Project | null>(null);
   const [selectedSkillTab, setSelectedSkillTab] = useState<string>('All');
@@ -55,35 +55,42 @@ export default function App() {
   const [telemetry, setTelemetry] = useState<SessionTelemetry | null>(() => getSavedTelemetry());
   const [privacyOpen, setPrivacyOpen] = useState(false);
 
-  // Smooth Lenis vertical scrolling + scroll progress tracking for 3D WebGL scene
+  // Use native hardware scrolling on touch devices; Lenis smooth wheel on desktop
   useEffect(() => {
-    const lenis = new Lenis({
-      duration: 1.15,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-    });
-    lenisRef.current = lenis;
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+    let rafId = 0;
 
-    function raf(time: number) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
+    if (!isTouchDevice) {
+      const lenis = new Lenis({
+        duration: 1.15,
+        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+        smoothWheel: true,
+      });
+      lenisRef.current = lenis;
+
+      const raf = (time: number) => {
+        lenis.raf(time);
+        rafId = requestAnimationFrame(raf);
+      };
+      rafId = requestAnimationFrame(raf);
     }
-    const rafId = requestAnimationFrame(raf);
 
     const onScroll = () => {
       const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
       const pct = maxScroll > 0 ? window.scrollY / maxScroll : 0;
       scrollProgress.current = pct;
-      setScrollPct(pct);
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width = `${Math.min(100, Math.max(0, pct * 100))}%`;
+      }
     };
 
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', onScroll);
-      lenis.destroy();
+      lenisRef.current?.destroy();
       lenisRef.current = null;
     };
   }, []);
@@ -133,7 +140,7 @@ export default function App() {
       <RoyalScene3D scrollProgress={scrollProgress} />
 
       {/* Sticky Glassmorphic Navigation */}
-      <Navbar onOpenPalette={() => setPaletteOpen(true)} scrollPct={scrollPct} />
+      <Navbar onOpenPalette={() => setPaletteOpen(true)} progressRef={progressBarRef} />
 
       {/* Main Scrollable Content */}
       <main className="relative z-10 max-w-6xl mx-auto px-4 sm:px-8 pt-24 sm:pt-28 pb-16 sm:pb-20 space-y-20 sm:space-y-32">
