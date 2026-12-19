@@ -48,19 +48,19 @@ export const PROFILE = {
     'Data Science graduate with hands-on experience in SQL, Python, Power BI, and predictive modeling. Built a live KPI dashboard for a UK healthcare insurance claims workflow, analyzed processing bottlenecks, and supported claims automation. Deployed end-to-end systems across healthcare, insurance, and data quality.',
   heroMetrics: [
     {
-      value: 'Predictive ML',
-      label: 'Modeling & Forecasting',
-      detail: 'XGBoost • Scikit-learn • Drift Monitoring',
+      value: '3 Live Apps',
+      label: 'Deployed End-to-End',
+      detail: 'DataSentry • CanER • Policy Q&A RAG',
     },
     {
-      value: 'BI & Analytics',
-      label: 'Dashboards & Data Quality',
-      detail: 'SQL • PostgreSQL • Power BI & DAX',
+      value: '<50ms',
+      label: 'XGBoost Inference',
+      detail: '10,000 Records • 50+ Hospitals Modeled',
     },
     {
-      value: 'GenAI & RAG',
-      label: 'Grounded AI Systems',
-      detail: 'Gemini API • ChromaDB • Source Citations',
+      value: '92% Acc',
+      label: '1,000-Claim Pilot',
+      detail: '30s Auto-Refresh PostgreSQL KPI Dashboard',
     },
   ],
 };
